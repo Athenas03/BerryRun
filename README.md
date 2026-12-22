@@ -1,17 +1,18 @@
 # Berry Run
 
-A 3D endless runner built in Unity with C#. The player runs forward automatically, moves left and right, and jumps to avoid rocks, trees and crates while collecting berries.
+A 3D endless runner made in Unity with C#. The player runs forward automatically, moves left and right, and jumps to avoid rocks, trees, and crates while collecting berries.
 
-[Watch the demo video](https://youtu.be/n-5Q3FkvL98)
+**[Watch the gameplay demo on YouTube](https://youtu.be/n-5Q3FkvL98)**
 
 ## Features
 
 - Automatic running with free side-to-side movement and jumping
-- A level generator that keeps adding map sections ahead of the player
-- Obstacles, collision detection and a death animation
-- Collectible berries with an on-screen counter
+- Map sections that are added ahead of the player as they run
+- Obstacles, collision detection, and a death animation
+- Berry collection with an on-screen counter
 - Third-person camera that follows the player
-- Main menu, how-to-play screen, music and sound effects
+- Main menu and How to Play screens
+- Sound effects and background music
 
 ## Controls
 
@@ -19,52 +20,49 @@ A 3D endless runner built in Unity with C#. The player runs forward automaticall
 |---|---|
 | Move left | A or Left Arrow |
 | Move right | D or Right Arrow |
-| Jump | Space |
+| Jump | Spacebar |
 
-## Code
+## How It Works
 
-The 8 C# scripts are in [Assets/Scripts](Assets/Scripts).
+All scripts are in `Assets/Scripts`.
 
 | Script | What it does |
 |---|---|
-| PlayerMovement.cs | Runs the player forward, handles side movement within limits, and controls the jump |
-| SegmentGenerator.cs | Places a randomly chosen map section ahead of the player every 3 seconds |
-| CollisionDetect.cs | Ends the run when the player hits an obstacle, plays the death animation, and returns to the menu |
-| CollectCoin.cs | Adds to the berry count and plays a sound when a berry is collected |
-| MasterInfo.cs | Tracks the berry count and shows it on screen |
-| CollectableRotate.cs | Spins the berries |
-| MainMenu.cs, BackToMainMeny.cs | Handle menu buttons and scene changes |
+| `PlayerMovement.cs` | Runs the player forward and handles side movement, jumping, and animations |
+| `SegmentGenerator.cs` | Picks a random map section every 3 seconds and places it ahead of the player |
+| `CollisionDetect.cs` | Stops the player on a hit, plays the death animation, and returns to the menu |
+| `CollectCoin.cs` | Collects a berry, plays a sound, and adds to the count |
+| `CollectableRotate.cs` | Spins the berries |
+| `MasterInfo.cs` | Keeps the berry count and shows it on screen |
+| `MainMenu.cs`, `BackToMainMeny.cs` | Menu buttons and scene changes |
 
 ## Playtesting
 
-Playtesting showed that the death animation was not working and that the jump was too low to clear some obstacles. Both were fixed in the final version. More detail is in the [postmortem and design document](Postmortem%26DesignDoc.docx).
+A playtest showed that the death animation did not work correctly and that the jump was too low to clear some obstacles. I fixed the animation and raised the jump height.
+
+The design document and postmortem are in `Postmortem&DesignDoc.docx`.
 
 ## Opening the Project
 
-**This repository does not include the third-party art and audio, so the game will not look complete if you open it as is.** To see the finished game, watch the demo video.
+1. Clone this repository.
+2. Open it in Unity Hub with Unity 6.3 (6000.3.25f1).
+3. Open `Assets/Scenes/MainMenu.unity`.
 
-1. Open the folder in Unity 6000.3.25f1.
-2. Import TextMeshPro Essentials if Unity asks.
-3. Add LowPoly Environment Pack from the Unity Asset Store.
-4. Open Assets/Scenes/MainMenu.unity.
+Third-party models, character files, and audio are not included, because their licenses do not allow sharing the raw files. The scenes will show missing assets until these are added back. The demo video shows the complete game.
 
-The character model and animations, crate model, music and sound effects are also left out and would need to be replaced.
+## Asset Credits
 
-## Third-Party Assets
-
-These were used in the game and belong to their creators:
-
-- LowPoly Environment Pack, from the Unity Asset Store
-- Crate model by Max Damage (https://maximumdamage.itch.io)
-- Character model and animations from Mixamo
-- Music (Vibes of Freedom) and sound effects
+- **Environment:** LowPoly Environment Pack
+- **Character and character animations:** Mixamo
+- **Crate model:** Max Damage (https://maximumdamage.itch.io)
+- **Music:** Vibes of Freedom
 
 ## Future Improvements
 
-- Increase the running speed over time
 - Reuse map sections instead of creating new ones
-- Add a pause menu, high scores and character customization
+- Increase the running speed over time
+- Add a pause menu, high scores, and character customization
 
 ## About
 
-Created by Athena Salman for a game development course (CIS 487) at the University of Michigan–Dearborn.
+Created by Athena Salman as a course project for CIS 487 at the University of Michigan–Dearborn.
